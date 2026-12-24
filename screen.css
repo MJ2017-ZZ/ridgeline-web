@@ -42,3 +42,52 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
 #touch button:active,#touch button.on{color:#111;background:#fff}
 @media (orientation:portrait) and (pointer:coarse){#rotate{display:block;position:fixed;bottom:12vh;padding:0 6vw;font-size:14px;color:#bfc7cc}}
 @media (prefers-reduced-motion:reduce){#track span{transition:none}}
+
+/* Keep the download available before WebGPU starts and on the course selector. */
+#windows{
+ --sign:#0c141df2;--stripe:var(--gold);--symbol:var(--ink);--meta:#d0d7dd;
+ position:absolute;right:4.4%;top:5.8%;isolation:isolate;display:flex;align-items:center;
+ font-weight:800;line-height:1.24;font-size:clamp(12px,1.16cqw,26px);color:#fff;letter-spacing:-.028em;
+ gap:1.93em;padding:.69em 1.64em .72em 1.07em;white-space:nowrap;touch-action:manipulation;
+}
+#windows::before,#windows::after{content:"";position:absolute;inset:0;z-index:-1;transform:skew(-9deg);background:var(--sign)}
+#windows::after{width:3.32em;background:var(--stripe)}
+#windows svg{width:1.23em;height:1.23em;color:var(--symbol)}
+#windows small{display:block;color:var(--meta);font:650 .76em/1.25 Bahnschrift,"Segoe UI",Arial,sans-serif;letter-spacing:.025em;margin-top:.34em}
+#windows i{font-style:normal;padding:0 .12em}
+#windows:hover,#windows:focus-visible{--sign:var(--gold);--meta:#2e2a23;color:var(--ink)}
+#windows:focus-visible,#install a:focus-visible{outline:3px solid #fff;outline-offset:5px}
+#install{font-size:1.23cqw;line-height:1.7;word-break:keep-all;color:#d4dce2;font-weight:500}
+#install strong{color:#fff}
+#install p{margin:0 0 1.55em}
+#install a{display:inline-flex;align-items:center;gap:1em;color:#fff;font-weight:800;padding:.2em 0;border-bottom:2px solid var(--gold)}
+#install a:hover{color:var(--gold)}
+#install a span{font:700 1.45em/1 Arial;color:var(--gold)}
+.standalone #windows{left:6.5%;top:41%;right:auto;--sign:var(--gold);--meta:#373121;color:var(--ink);font-size:1.63cqw;gap:1.97em;padding-right:2.2em}
+.standalone #windows::after{border-right:1px solid #131a223d}
+.standalone #windows:hover,.standalone #windows:focus-visible{--sign:#fff;--stripe:#fff}
+.standalone .readout{bottom:auto;top:55.5%;width:31%}
+.standalone .sound{visibility:hidden}
+@media (orientation:portrait){
+ #game:not(.standalone){overflow:visible}
+ #game:not(.standalone) #windows{top:auto;right:50%;transform:translateX(50%);bottom:calc(100% + min(4dvh,30px));font-size:clamp(14px,3.85cqw,19px)}
+ #game.standalone{height:100dvh;width:100%;aspect-ratio:auto}
+ .standalone #intro{background:linear-gradient(0deg,#091118 22%,#091118f5 33%,#09111808 66%,#091118a8),url('start.webp') 75% top/auto 72% no-repeat,#091118}
+ .standalone .ident{top:4.25%;left:7%}
+ .standalone .where,.standalone .sub{display:none}
+ .standalone h1{font-size:min(10.7cqw,7.6dvh);letter-spacing:-.056em;margin:0;text-shadow:0 2px 15px #0006}
+ .standalone #windows{left:7%;top:54%;font-size:clamp(14px,min(4.65cqw,2.55dvh),24px);padding-right:1.9em}
+ .standalone .readout{left:7%;top:68%;width:86%}
+ #install{font-size:clamp(12px,min(3.87cqw,2dvh),21px);line-height:1.55}
+ #install p{margin-bottom:1em;max-width:30em}
+ .standalone .foot{font-size:clamp(11px,3.1cqw,16px);bottom:max(4%,env(safe-area-inset-bottom));right:7%}
+}
+@media (orientation:portrait) and (max-height:425px){
+ .standalone #windows{top:49%;font-size:13px}
+ .standalone .readout{top:66%}
+ #install p{margin:0 0 .25em}
+}
+@media (orientation:landscape) and (max-width:620px){
+ #game:not(.standalone) #windows{font-size:11px;top:3.4%;right:3%;padding-right:1.16em;gap:1.55em}
+ #game:not(.standalone) #windows::after{width:3.12em}
+}

@@ -67,7 +67,7 @@ function resize(canvas,mod){
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;mod?._setSize(w,h)}
 }
 export async function start(stopWith){
- const canvas=get('scene'),opt=preferences()
+ const canvas=get('scene'),opt=preferences(),windowsLink=get('windows')
  let stopped=false,game,audio,raf=0
  function report(err){
    if(stopped)return
@@ -117,6 +117,11 @@ export async function start(stopWith){
        inFlight++
        device.queue.onSubmittedWorkDone().then(()=>inFlight--,report)
        keys.reflect(state,now)
+       const hideDownload=state[0]!==0||!!state[2]||!!state[3]
+       if(windowsLink&&windowsLink.hidden!==hideDownload){
+         if(hideDownload&&document.activeElement===windowsLink)canvas.focus({preventScroll:true})
+         windowsLink.hidden=hideDownload
+       }
        audio.pump(keys.usable()&&!silent&&!state[10]&&!state[1]&&!state[2]&&!state[3]&&state[0]>0)
        const mark=state[0]+','+state[5]+','+state[6]+','+state[7]+','+state[8]+','+state[9]
        if(mark!==stamp){persist(mod,state);stamp=mark}
@@ -128,7 +133,7 @@ export async function start(stopWith){
    })
    window.addEventListener('pagehide',()=>persist(mod,state))
    get('intro').hidden=true
-   canvas.focus({preventScroll:true})
+   if(document.activeElement!==windowsLink)canvas.focus({preventScroll:true})
    if(typeof globalThis.__ridgeProbe==='function')globalThis.__ridgeProbe(game,()=>state)
    raf=requestAnimationFrame(loop)
  }catch(e){report(e)}

@@ -8,7 +8,7 @@
 <title>RIDGELINE — 프리라이드 다운힐</title>
 <link rel="icon" href="ridge.svg" type="image/svg+xml">
 <link rel="preload" href="start.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="screen.css">
+<link rel="stylesheet" href="screen.css?v=win-1">
 <script type="importmap">{"imports":{"./gpu.mjs":"./gpu.mjs?rev=depth-2"}}</script>
 </head>
 <body>
@@ -26,6 +26,10 @@
         <div id="track" role="progressbar" aria-label="코스 준비" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
         <div class="line low"><span id="count">0 / 623 MB</span><span id="extra">10 LINES &nbsp; / &nbsp; 11 JUMPS</span></div>
       </div>
+      <div id="install" hidden>
+        <p>압축을 풀고 <strong>RidgelineReal.exe</strong>를 실행하세요.<br>무음으로 시작합니다. <strong>M</strong>으로 소리를 켜세요.</p>
+        <a href="./">웹에서 플레이 <span aria-hidden="true">›</span></a>
+      </div>
       <div id="problem" hidden>
         <h2>실행을 멈췄어</h2>
         <p id="reason" role="alert"></p>
@@ -40,6 +44,10 @@
    <div class="steer"><button data-vk="65" aria-label="왼쪽">◀</button><button data-vk="68" aria-label="오른쪽">▶</button></div>
    <div class="drive"><button data-vk="74">플립</button><button data-vk="75">360</button><button data-vk="32">도약</button><button data-vk="83">제동</button><button data-vk="87" class="go">가속</button></div>
  </aside>
+ <a id="windows" href="https://github.com/MJ2017-ZZ/ridgeline-web/releases/download/windows-v2.5.1/Ridgeline-2.5.1-Windows-x64.zip" download="Ridgeline-2.5.1-Windows-x64.zip" rel="noreferrer" aria-label="윈도우 원본 다운로드, Windows x64, ZIP 776 MB">
+   <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+   <span>윈도우 원본 다운로드<small>Windows x64 <i>·</i> ZIP 776 MB</small></span>
+ </a>
  <div id="toast" role="status"></div>
 </main>
 <div id="rotate">가로로 돌리면 화면을 크게 볼 수 있어.</div>
@@ -47,6 +55,7 @@
 <script>
 const id = name => document.getElementById(name)
 function stopWith(reason,light=false){
+ id('windows').hidden = false
  id('intro').hidden = false
  id('loading').hidden = true
  id('touch').hidden = true
@@ -56,10 +65,19 @@ function stopWith(reason,light=false){
 }
 id('again').onclick = () => location.reload()
 id('light').onclick = () => {const u = new URL(location);u.searchParams.set('lite','1');location.assign(u)}
-if (location.protocol==='file:') stopWith('이 파일은 웹 주소로 열어야 해. 내려받은 폴더의 Play.cmd를 실행하거나, 사이트의 HTTPS 주소로 접속해 줘.')
+// A regular link stays usable while the game loads or when WebGPU is unavailable.
+id('windows').addEventListener('keydown',e=>{if(e.key==='Enter')e.stopPropagation()})
+if(new URLSearchParams(location.search).has('windows')){
+ id('game').classList.add('standalone')
+ id('loading').hidden=true
+ id('install').hidden=false
+ id('rotate').hidden=true
+ document.title='RIDGELINE — 윈도우 원본 다운로드'
+}
+else if (location.protocol==='file:') stopWith('이 파일은 웹 주소로 열어야 해. 내려받은 폴더의 Play.cmd를 실행하거나, 사이트의 HTTPS 주소로 접속해 줘.')
 else if (!isSecureContext) stopWith('WebGPU는 HTTPS 또는 이 PC의 localhost 주소에서만 실행할 수 있어.')
-else if (!navigator.gpu) stopWith('WebGPU가 필요해. 그래픽 가속이 켜진 최신 PC용 Chrome 또는 Edge에서 열어 줘.')
-else import('./ride.mjs').then(m=>m.start(stopWith)).catch(e=>stopWith(e.message))
+else if (!navigator.gpu) stopWith('웹판은 그래픽 가속이 켜진 PC용 Chrome이나 Edge에서 열어 줘. 윈도우 원본은 위 버튼으로 받을 수 있어.')
+else import('./ride.mjs?v=win-1').then(m=>m.start(stopWith)).catch(e=>stopWith(e.message))
 </script>
 </body>
 </html>
