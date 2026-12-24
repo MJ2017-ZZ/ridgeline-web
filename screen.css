@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffb431;--ink:#0d151d;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#f7f5ef;background:#070b0f}
+body{margin:0;display:grid;place-items:center;width:100%;height:100vh;height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#game{position:relative;width:min(100%,177.7777778vh);width:min(100%,177.7777778dvh);aspect-ratio:16/9;container-type:inline-size;touch-action:none;isolation:isolate;overflow:hidden}
+canvas,#intro{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+#intro{background:linear-gradient(90deg,rgba(7,14,20,.969),rgba(7,14,20,.926) 15%,rgba(7,14,20,.72) 27%,rgba(7,14,20,.19) 47%,transparent 61%),linear-gradient(0deg,rgba(7,13,20,.78),transparent 24%),url('start.webp') center/cover}
+[hidden]{display:none!important}
+.ident{position:absolute;left:6.1%;top:10.6%;white-space:nowrap}
+.where{font:750 1.12cqw/1 "Bahnschrift",Arial,sans-serif;letter-spacing:.17cqw;display:flex;align-items:center;gap:1.46cqw}
+.where i{display:block;width:.31cqw;height:1.08cqw;transform:skew(-25deg);background:var(--gold);box-shadow:.46cqw 0 var(--gold),.92cqw 0 var(--gold);margin:0 1.06cqw 0 .2cqw}
+h1{font:italic 1000 5.9cqw/1 "Arial Black","Segoe UI Black",Arial,sans-serif;letter-spacing:-.31cqw;transform:scaleX(1.045);transform-origin:left;margin:2.08cqw 0 .36cqw -.45cqw;-webkit-text-stroke:.04cqw}
+.sub{font-size:1.39cqw;letter-spacing:.14cqw;color:#c1c8cb;margin:0;font-weight:700}
+.readout{position:absolute;left:6.1%;width:30%;bottom:22%;font-weight:700}
+.line,.foot,.sound{display:flex;align-items:center;justify-content:space-between}
+.line{font-size:1.27cqw;line-height:1.5}
+#pct{font:800 italic 2.32cqw/1 "Arial Black",Arial,sans-serif;letter-spacing:-.08cqw;color:var(--gold);font-variant-numeric:tabular-nums}
+#track{height:.48cqw;background:#ffffff30;margin:1.05cqw .1cqw .98cqw;transform:skew(-20deg);overflow:hidden}
+#track span{display:block;width:100%;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .16s linear}
+.low{color:#c5cbcd;font:650 1.01cqw/1.4 Bahnschrift,Arial,sans-serif;letter-spacing:.05cqw}
+.foot{position:absolute;bottom:5.75%;left:6.1%;right:4.4%;font-size:1cqw;font-weight:bold}
+.sound{gap:.64cqw}
+.sound svg{width:1.5cqw;height:1.5cqw}
+a{color:inherit;text-decoration:none}
+a:hover,a:focus-visible{color:var(--gold)}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+#problem h2{font-size:1.92cqw;margin:0;color:var(--gold)}
+#problem p{font-size:1.27cqw;word-break:keep-all;overflow-wrap:anywhere;line-height:1.68;margin:1.2cqw 0 1.8cqw;max-height:10.5cqw;overflow:auto;user-select:text}
+#problem button{padding:.92cqw 1.28cqw;background:#162029;font-size:1.19cqw;font-weight:800;color:#fff;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
+#problem button:first-of-type{background:var(--gold);color:var(--ink);margin-right:.6cqw}
+#problem button:hover,#problem button:focus-visible{background:white;color:var(--ink)}
+#problem button span{margin-left:2.5cqw}
+#toast{pointer-events:none;position:absolute;top:13%;left:50%;transform:translateX(-50%);padding:.65cqw 1.45cqw;color:#fff;font-size:1.26cqw;font-weight:bold;background:#08131ee6;border-left:.34cqw solid var(--gold)}
+#toast:empty,#rotate{display:none}
+#touch{position:absolute;inset:0;pointer-events:none}
+#touch>div{position:absolute;display:flex;gap:.64cqw;align-items:end}
+#touch .tools{top:3%;left:35%}
+#touch .steer{bottom:6%;left:2%}
+#touch .drive{bottom:6%;right:2%;display:grid;grid-template-columns:repeat(3,7.9cqw)}
+#touch button{pointer-events:auto;touch-action:none;background:#0d1824ad;border:1px solid #ffffff58;font-size:1.65cqw;font-weight:700;min-width:7.88cqw;height:6.75cqw;border-radius:.6cqw;-webkit-tap-highlight-color:transparent}
+#touch .drive .go{background:#ffb432db;color:var(--ink);grid-column:span 2}
+#touch .tools button{min-width:6.5cqw;height:4cqw;font-size:1.46cqw}
+#touch button:active,#touch button.on{color:#111;background:#fff}
+@media (orientation:portrait) and (pointer:coarse){#rotate{display:block;position:fixed;bottom:12vh;padding:0 6vw;font-size:14px;color:#bfc7cc}}
+@media (prefers-reduced-motion:reduce){#track span{transition:none}}

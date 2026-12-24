@@ -1,0 +1,121 @@
+RIDGELINE WEB  ·  2.5.1
+
+자료 및 사용 조건
+  참고 영상은 https://www.youtube.com/watch?v=9is2SYrub3A 이며 원본 영상과 음원을 게임에 넣지 않았다.
+  미국 지질조사국 USGS 3D Elevation Program 지형 자료
+  https://www.usgs.gov/3d-elevation-program
+  USDA Farm Production and Conservation – Business Center, Geospatial Enterprise Operations,
+  National Agriculture Imagery Program (NAIP), DOQQ ut_m_3711355_ne_12_060_20240701,
+  2024-07-01, via Microsoft Planetary Computer. 식생 분포와 지표 색상 추정에 사용했다.
+  https://gis.utah.gov/products/sgid/aerial-photography/naip/
+  https://developers.google.com/earth-engine/datasets/catalog/USDA_NAIP_DOQQ
+
+  Poly Haven에서 제공하는 CC0 스캔, 소재와 하늘을 사용했다.
+  https://polyhaven.com/license
+  각 항목은 https://polyhaven.com/a/ 다음에 아래 식별자를 붙여 확인할 수 있다.
+  namaqualand_cliff_01, namaqualand_cliff_02, namaqualand_boulder_03,
+  namaqualand_boulder_05, namaqualand_rocks_01, sand_rocks_small_01,
+  wild_rooibos_bush, shrub_02, shrub_03, shrub_04, grass_medium_02, grass_bermuda_01,
+  red_sand, stony_dirt_path, dry_ground_rocks, rock_face_03, rock_face_04,
+  rock_boulder_dry, rocky_trail, cracked_red_ground, cotton_jersey,
+  wood_planks, old_planks_02, weathered_planks,
+  kloofendal_48d_partly_cloudy_puresky, kloofendal_overcast_puresky
+
+  Mint의 각 자료 페이지에서 CC0로 표시된 인물·신발 모델과 재질을 활용했다.
+  각 항목은 https://mint.gg/free-3d-models/ 다음에 아래 식별자를 붙여 확인할 수 있다.
+  motocross-rider-character, black-running-shoes, cameraman-character, photographer-character,
+  man-in-casual-clothes, woman-in-streetwear, man-in-polo-shirt, woman-in-shorts,
+  group-of-people (패키지 안의 텍스처)
+  몸의 관절, 변형, 유니폼, 장비, 자전거, 지형 접합과 판자 구조는 게임 안에서 구현했다.
+
+  음향은 BigSoundBank의 CC0 현장 녹음 17개를 편집해 주행과 접지에 맞춰 재생한다.
+  원본 출처와 사용 조건은 이 문서 하단에 있다.
+
+RIDGELINE REAL  2.5.1  ·  현장 녹음과 사용 조건
+
+아래 BigSoundBank의 현장 녹음 17개에서 42개 구간을 발췌했다.
+각 원본의 배포 페이지에서 CC0를 확인했다. 원본 페이지와 작성자 표기를 아래에 남긴다.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+자전거, 허브, 구동계, 자갈, 바람, 관중과 충격음은 개별 녹음이다.
+주행 속도, 지면, 매 판자의 경계, 앞뒤 바퀴가 닿는 순간과 카메라에 따라 게임에서 섞는다.
+타이어와 몸의 충격에는 흙길에 뛰어내리는 소리 등도 사용했다. 유타 코스에서 동시에 녹음한 소리는 아니다.
+레퍼런스 영상의 음원, 배경 음악이나 합성 음성은 사용하지 않았다.
+
+재현
+  source\field.py 에서 SHA-256 검사를 거친 후 구간 추출, 대역 처리, 음량 보정과 리샘플링을 진행한다.
+  원본 WAV 파일은 아래 네 자리 번호로 저장한다. 예를 들어 0140.wav, 1284.wav를 사용한다.
+  NumPy, SciPy, SoundFile이 설치된 Python으로 게임 폴더에서 실행한다.
+  python -I .\source\field.py "WAV 원본 폴더" .\data\Field.rg
+  게임은 이 파일의 빌드 시점 사본을 실행 파일에서 읽는다. 외부 음원을 요청하지 않는다.
+  검증한 Field.rg의 SHA-256  14E060987070BEB81851DC61CC2A9EC7C62CC0097974ACAE6901CCEF21FE5129
+
+원본 WAV와 배포 페이지
+
+1283  Joseph SARDIN  CC0  4517704 bytes
+https://bigsoundbank.com/bike-on-path-mtb-s1283.html
+WAV SHA-256  ABDEF5B22C89E906158561DC38916C15ECAF18EF28D1319141DA1AD11A00DAF9
+
+1284  Joseph SARDIN  CC0  2847674 bytes
+https://bigsoundbank.com/bike-on-gravel-mtb-1-s1284.html
+WAV SHA-256  3077882AC6E1FC5C3A39A82A81D015D8319943B48E3558BE8A5887935E2E2F05
+
+1285  Joseph SARDIN  CC0  2671880 bytes
+https://bigsoundbank.com/bike-on-gravel-mtb-2-s1285.html
+WAV SHA-256  369A0502DF6DDD49B4AC458D5A5965CB768D640E87109AB5367A68E4E6561A8F
+
+1282  Joseph SARDIN  CC0  7729340 bytes
+https://bigsoundbank.com/bike-on-a-road-mtb-s1282.html
+WAV SHA-256  486B7AB569072D9A076E1965C1BBBE976A91B172CA23F02BCEA6679D274BB994
+
+0140  Joseph SARDIN  CC0  5209960 bytes
+https://bigsoundbank.com/bicycle-rear-wheel-s0140.html
+WAV SHA-256  8176ACF0C3E850A5AD21289EC092FA41ACF638DE52B84217487121C9D53499F8
+
+1088  Joseph SARDIN  CC0  239190 bytes
+https://bigsoundbank.com/bike-brake-2-s1088.html
+WAV SHA-256  3B1EDD2A83F36D9C47E22C639A11C2B5143B1E659DBA7C77BEABFAEE7075E602
+
+0146  Joseph SARDIN  CC0  6929366 bytes
+https://bigsoundbank.com/strong-wind-1-s0146.html
+WAV SHA-256  9B62B250CA33821B2F26B1F16F48CEF813A9646F476F2C4854766FA25928B808
+
+0152  Joseph SARDIN  CC0  8756718 bytes
+https://bigsoundbank.com/strong-wind-2-s0152.html
+WAV SHA-256  4451C332C9F7B890DBC96B2904A17F7659974EEF4634C151F6372418F79E6D9A
+
+0021  Joseph SARDIN  CC0  4930746 bytes
+https://bigsoundbank.com/applause-600-people-s0021.html
+WAV SHA-256  B3299662A9DCE6D73E22AB299659A7196AB05BD73ECEFE9BD7D55E9A88380FE1
+
+0085  Pierre  CC0  697404 bytes
+https://bigsoundbank.com/step-on-gravel-s0085.html
+WAV SHA-256  7C079413E32FE6F93225AA8D3A15F538C2C5C4F38C7C07F9B957BC30F26E254E
+
+0165  Joseph SARDIN  CC0  763722 bytes
+https://bigsoundbank.com/man-footsteps-on-the-wooden-floor-s0165.html
+WAV SHA-256  ED4009D9D94B0AA8D87B2EC6209C72EDBE8D1AE45B667F2E9A723D3096ADDAD8
+
+0355  DenisChardonnet  CC0  317436 bytes
+https://bigsoundbank.com/small-chain-1-s0355.html
+WAV SHA-256  F931BE0ACEFDDEE5B75E92036F7AE742933B784B09307B0D7163F45AA70E8464
+
+0360  DenisChardonnet  CC0  311292 bytes
+https://bigsoundbank.com/medium-chain-1-s0360.html
+WAV SHA-256  84687605F578D66DB9E4DC031864B3330C9CF97C50CBC1887799FD42749B51D1
+
+1837  Joseph SARDIN  CC0  166508 bytes
+https://bigsoundbank.com/jumping-on-dirt-road-1-s1837.html
+WAV SHA-256  3DABE48CAB1B7B63F66ECF9F61859C4ABBA41A9FCAB8C4FB7FF8DCF6230DB0BF
+
+1838  Joseph SARDIN  CC0  217286 bytes
+https://bigsoundbank.com/jumping-on-dirt-road-2-s1838.html
+WAV SHA-256  BECFC2E8BDFC8D910D732169157045D94556D310298D00A5C6D2EF056F1B87FE
+
+2452  Joseph SARDIN  CC0  222032 bytes
+https://bigsoundbank.com/body-fall-1-s2452.html
+WAV SHA-256  4770F7B32FCAB7437C5B1CE79B80DF592F3FF76885C49C62FB367D74A4F3430C
+
+2453  Joseph SARDIN  CC0  221794 bytes
+https://bigsoundbank.com/body-fall-2-s2453.html
+WAV SHA-256  852D68DBF84DF1399182DBB938594203A80EEA24A681AC4FFE473DC0DCA3B3AD
