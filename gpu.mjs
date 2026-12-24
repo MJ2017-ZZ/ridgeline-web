@@ -1,6 +1,18 @@
 // WebGPU implementation of the native renderer's draw commands.
 // Render passes are ended before sampling a target. Each uniform update
 // and each write-discard gets its own storage until queue.submit().
+const touchHints=new Map([
+ ['W를 눌러 출발','가속을 길게 눌러 출발'],
+ ['A D  조향       S  제동       Space  도약','왼쪽에서 조향   /   오른쪽에서 도약'],
+ ['P   포토 모드      F1   조작법','화면 위 Ⅱ로 일시정지'],
+ ['Enter  직접 조작      G  슬로 모션      Backspace  나가기','직접 조작을 누르면 주행을 이어받아'],
+ ['W  가속      A D  조향      Space  도약      J  백플립','가속을 누르고 점프 직전 도약을 눌러 봐'],
+ ['↑  ↓   이동       Enter   결정      F1   조작법','원하는 메뉴를 눌러 줘'],
+ ['←  →   라인 변경       ↑  ↓   메뉴       F11   전체 화면       M   소리','라인 양옆 화살표와 조향·날씨를 눌러 선택해'],
+ ['F1    닫기','닫기    ×'],
+ ['ENTER     다시 타기','다시 타기'],
+ ['T     리플레이','리플레이']
+])
 const BU=GPUBufferUsage,TU=GPUTextureUsage
 const formats=['','rgba8unorm','rgba16float','depth32float','rg11b10ufloat','rgba32float','r8unorm','bgra8unorm']
 const drawLayout={arrayStride:40,attributes:[0,1,2,3].map(i=>({shaderLocation:i,offset:i*12,format:i===3?'float32':'float32x3'}))}
@@ -22,7 +34,7 @@ export async function adapterForGame(compact=false){
 }
 export class MountainGPU{
  constructor(canvas,device,progress,report){
-    this.canvas=canvas;this.d=device;this.q=device.queue
+    this.touchHints=matchMedia('(pointer:coarse)');this.canvas=canvas;this.d=device;this.q=device.queue
     this.progress=progress;this.report=report
     const ctx=this.ctx=canvas.getContext('webgpu')
     this.format=navigator.gpu.getPreferredCanvasFormat()
@@ -271,6 +283,7 @@ export class MountainGPU{
  text(str,height,font,tracking,dx,dy,ptr,stride,rows){
     // Coverage only. The native premultiplied HUD compositor blends the
     // actual colours with the same integer operations as the Windows game.
+    if(this.touchHints.matches)str=touchHints.get(str)??str
     const key=font+'|'+height+'|'+tracking+'|'+str
     let rec=this.textCache.get(key)
     if(!rec){

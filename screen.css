@@ -33,10 +33,10 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
 #toast:empty,#rotate{display:none}
 #touch{position:absolute;inset:0;pointer-events:none}
 #touch>div{position:absolute;display:flex;gap:.64cqw;align-items:end}
-#touch .tools{top:3%;left:35%}
-#touch .steer{bottom:6%;left:2%}
-#touch .drive{bottom:6%;right:2%;display:grid;grid-template-columns:repeat(3,7.9cqw)}
-#touch button{pointer-events:auto;touch-action:none;background:#0d1824ad;border:1px solid #ffffff58;font-size:1.65cqw;font-weight:700;min-width:7.88cqw;height:6.75cqw;border-radius:.6cqw;-webkit-tap-highlight-color:transparent}
+#touch .tools{top:16%;right:2%}
+#touch .steer{bottom:18%;left:2%}
+#touch .drive{bottom:18%;right:2%;display:grid;grid-template-columns:repeat(3,7.9cqw)}
+#touch button{pointer-events:auto;touch-action:none;background:#0d1824c4;border:1px solid #ffffff58;font-size:1.65cqw;font-weight:700;min-width:7.88cqw;height:6.75cqw;border-radius:.6cqw;-webkit-tap-highlight-color:transparent}
 #touch .drive .go{background:#ffb432db;color:var(--ink);grid-column:span 2}
 #touch .tools button{min-width:6.5cqw;height:4cqw;font-size:1.46cqw}
 #touch button:active,#touch button.on{color:#111;background:#fff}

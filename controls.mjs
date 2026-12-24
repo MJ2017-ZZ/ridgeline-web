@@ -11,7 +11,8 @@ const masks=[4096,8192,16384,32768,256,512,0,0,32,16,64,128,1,2,4,8]
 export function controls(canvas,mod,touch,audio,wake,toast,silent){
  let lastX,lastY,drag=-1,controller=null,nextRumble=0
  let active=document.hasFocus(),touchDevice=matchMedia('(pointer:coarse)').matches
- let prevTouch=-1
+ let prevTouch=-1,tap=null,isDemo=false
+ const drive=touch.querySelector(".go")
  const down=new Map()
  const send=(id,key,held)=>{
     const real=held?key:down.get(id)
@@ -45,7 +46,10 @@ export function controls(canvas,mod,touch,audio,wake,toast,silent){
     const y=Math.round((e.clientY-rect.top)*canvas.height/rect.height)
     const moving=e.pointerId===drag&&e.type==='pointermove'&&lastX!==undefined
     const wheel=e.type==='wheel'?-Math.sign(e.deltaY):0
-    mod._pointer(x,y,moving?x-lastX:0,moving?y-lastY:0,+(drag!==-1),+(e.type==='pointerdown'),wheel)
+    // Touch emits pointerleave on release. Preserve where the gesture
+    // began until the next simulation input poll, even between frames.
+    if(e.type==='pointerdown')tap={x,y}
+    mod._pointer(x,y,moving?x-lastX:0,moving?y-lastY:0,+(drag!==-1),0,wheel)
     lastX=x;lastY=y;wake()
  }
  canvas.addEventListener('pointerdown',e=>{
@@ -74,7 +78,7 @@ export function controls(canvas,mod,touch,audio,wake,toast,silent){
  }
  const usable=()=>active&&!document.hidden
  function hush(){
-    mod._loseFocus();audio.stop();down.clear();drag=-1
+    mod._loseFocus();audio.stop();down.clear();drag=-1;tap=null
     for(const b of touch.querySelectorAll('.on'))b.classList.remove('on')
     if(nextRumble)controller?.vibrationActuator?.reset?.()?.catch(()=>{})
     nextRumble=0;wake(true)
@@ -84,6 +88,7 @@ export function controls(canvas,mod,touch,audio,wake,toast,silent){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)hush();else{active=document.hasFocus();wake(true)}})
  window.addEventListener('pagehide',hush)
  function poll(){
+    if(tap){mod._pointer(tap.x,tap.y,0,0,+(drag!==-1),1,0);tap=null}
     let pad=null
     if(usable()&&navigator.getGamepads){
        try{pad=Array.from(navigator.getGamepads()).find(p=>p?.connected&&p.mapping==='standard')}catch{}
@@ -112,6 +117,11 @@ export function controls(canvas,mod,touch,audio,wake,toast,silent){
        }
     }
     const show=!!(touchDevice&&!s[1]&&!s[2]&&!s[3]&&s[0]>0&&s[0]<4)
+    if(show&&isDemo!==(s[0]===2||s[0]===3)){
+       isDemo=s[0]===2||s[0]===3
+       drive.textContent=isDemo?'직접 조작':'가속'
+       drive.dataset.vk=isDemo?'13':'87'
+    }
     if(show!==prevTouch){
       touch.hidden=!show;prevTouch=show
       if(!show)for(const id of [...down.keys()])if(typeof id==='number')send(id,0,false)
