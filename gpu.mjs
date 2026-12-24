@@ -43,6 +43,7 @@ export class MountainGPU{
     this.ubos=[];this.uni=-1;this.uniCount=0;this.batch=1
     this.pipelines=new Map();this.shaders={};this.mipPipes=new Map()
     this.pendingFree=[];this.staged=[];this.cmd=null;this.pass=null;this.prev=null
+    this.clearDepth=undefined;this.wipe=false
     this.org=0;this.setupMS=0;this.canvasView=null;this.encoderTime=0;this.draws=0;this.tris=0
     this.maxSide=device.limits.maxTextureDimension2D
     this.compact=device.limits.maxSampledTexturesPerShaderStage===16
@@ -86,7 +87,11 @@ export class MountainGPU{
    this.ids.delete(id)
  }
  encoder(){return this.cmd??=this.d.createCommandEncoder({label:'Ridgeline frame'})}
- endPass(){
+ endPass(nextDepth=0){
+   // D3D clears are immediate. WebGPU defers a clear to the next render
+   // pass. Keep it when binding the athlete velocity target on the same
+   // depth view, or flush it here if the view is about to be detached.
+   if(!this.pass&&(this.wipe||(this.clearDepth!==undefined&&this.depth!==nextDepth)))this.begin()
    if(this.pass){this.pass.end();this.pass=null}
    this.prev=null
  }
@@ -193,11 +198,15 @@ export class MountainGPU{
     }
  }
  target(c,d,extra,flow,state,blend){
-    this.endPass()
+    this.endPass(d)
     this.colors=c?[c,extra,flow].filter(Boolean):[]
-    this.depth=d;this.state=state;this.blend=blend;this.clearDepth=undefined;this.wipe=false
+    this.depth=d;this.state=state;this.blend=blend
  }
- clear(v){if(v<0)this.wipe=true;else this.clearDepth=v}
+ clear(v){
+   if(this.pass)this.endPass()
+   if(v<0)this.wipe=true
+   else this.clearDepth=v
+ }
  vertex(v){if(this.vs!==v){this.vs=v;this.prev=null}}
  fragment(f){if(this.fs!==f){this.fs=f;this.prev=null}}
  bind(v,i,v2){
@@ -217,6 +226,8 @@ export class MountainGPU{
    const desc={colorAttachments,label:this.vs+' / '+this.fs}
    if(this.depth)desc.depthStencilAttachment={view:comp(this.depth),depthClearValue:this.clearDepth??0,depthLoadOp:this.clearDepth===undefined?'load':'clear',depthStoreOp:'store'}
    this.pass=this.encoder().beginRenderPass(desc);this.prev=null;this.lastMesh=null
+   // Subsequent passes (terrain, sky and dust) load this frame's depth.
+   this.clearDepth=undefined;this.wipe=false
  }
  pipeline(){
    const fmts=this.colors.map(i=>i===-1?this.format:this.object(i).format)
